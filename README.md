@@ -7,6 +7,7 @@ Android 12+ background virtual display plugin for **DeepSeek Harness (DSH)**. It
 Powered by **Shizuku** (`uid=2000` shell daemon `Vs12Daemon` v7 on `127.0.0.1:18260`) plus a resident accessibility service `UiDump` v9 (`127.0.0.1:18261`).
 
 > Topic: `dsh-plugin` · License: MIT
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
 
 ## Highlights
 
@@ -33,7 +34,7 @@ Powered by **Shizuku** (`uid=2000` shell daemon `Vs12Daemon` v7 on `127.0.0.1:18
 From GitHub (no build step required; prebuilt dex files are included):
 
 ```sh
-dsh plugin add github:xhlq-x/dsh-yscreen
+dsh plugin --profile web add github:xhlq-x/dsh-yscreen
 ```
 
 Local directory (development):
@@ -94,3 +95,5 @@ java -cp r8-9.6.3.jar com.android.tools.r8.D8 --release --min-api 23 \
   --lib /path/to/android-23/android.jar --output /tmp/uidump-dex $(find /tmp/uidump-classes -name '*.class')
 cp /tmp/uidump-dex/classes.dex daemon/uiautomator-dump.dex
 ```
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list 
