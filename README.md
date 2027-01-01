@@ -96,4 +96,4 @@ java -cp r8-9.6.3.jar com.android.tools.r8.D8 --release --min-api 23 \
 cp /tmp/uidump-dex/classes.dex daemon/uiautomator-dump.dex
 ```
 
-This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list 
+ 
