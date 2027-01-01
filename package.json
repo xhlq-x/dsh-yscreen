@@ -1,0 +1,51 @@
+{
+  "name": "dsh-yscreen",
+  "version": "1.6.2",
+  "description": "Android 12+ background virtual display tools for DeepSeek Harness: control apps off-screen via Shizuku without occupying the main screen. Tree-first a11y output saves tokens.",
+  "license": "MIT",
+  "author": "xhlq-x",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xhlq-x/dsh-yscreen.git"
+  },
+  "homepage": "https://github.com/xhlq-x/dsh-yscreen",
+  "bugs": {
+    "url": "https://github.com/xhlq-x/dsh-yscreen/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "android",
+    "virtual-display",
+    "shizuku",
+    "accessibility"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "daemon",
+    "cordis.patch.yml",
+    "docs",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18",
+    "dsh": ">=0.3.0-alpha.0"
+  },
+  "scripts": {
+    "test": "node tests/run-unit.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
