@@ -1,0 +1,43 @@
+name: Publish to npm
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # required for npm trusted publishing (OIDC)
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install DSH packages for offline tests
+        run: npm install --no-save --no-package-lock @deepseek-ai/dsh-tools@0.4.0-rc.2 @deepseek-ai/dsh-session-store@0.4.0-rc.2 @deepseek-ai/dsh-session@0.4.0-rc.2
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Check whether this version is already published
+        id: check
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "dsh-yscreen@$VERSION" version >/dev/null 2>&1; then
+            echo "already=true" >> "$GITHUB_OUTPUT"
+            echo "dsh-yscreen@$VERSION is already on npm; skipping publish."
+          else
+            echo "already=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish (trusted publishing, no token)
+        if: steps.check.outputs.already == 'false'
+        run: npm publish --access public --provenance
