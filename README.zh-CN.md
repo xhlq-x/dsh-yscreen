@@ -2,7 +2,7 @@
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![Version](https://img.shields.io/badge/version-v1.6.2-blue.svg) ![Android 12+](https://img.shields.io/badge/Android-12%2B-green.svg) ![Shizuku required](https://img.shields.io/badge/Shizuku-required-orange.svg)
 
-![dsh-yscreen banner](https://raw.githubusercontent.com/xhlq-x/dsh-yscreen/main/docs/dsh-yscreen-banner_1_sjxz.png)
+![dsh-yscreen banner](https://raw.githubusercontent.com/xhlq-x/dsh-yscreen/main/docs/banner.png)
 
 [English](README.md) | 简体中文
 
