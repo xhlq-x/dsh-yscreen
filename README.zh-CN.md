@@ -1,5 +1,9 @@
 # dsh-yscreen
 
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![Version](https://img.shields.io/badge/version-v1.6.2-blue.svg) ![Android 12+](https://img.shields.io/badge/Android-12%2B-green.svg) ![Shizuku required](https://img.shields.io/badge/Shizuku-required-orange.svg)
+
+![dsh-yscreen banner](docs/dsh-yscreen-banner_1_sjxz.png)
+
 [English](README.md) | 简体中文
 
 面向 **DeepSeek Harness (DSH)** 的 Android 12+ 后台虚拟屏插件：让 AI 在后台副屏上操控手机 App，**不占用主屏、不需要 Android 14**。
@@ -7,6 +11,8 @@
 底层使用 **Shizuku**（uid 2000）守护 `Vs12Daemon` v7（`127.0.0.1:18260`）+ 常驻无障碍服务 `UiDump` v9（默认 `127.0.0.1:18261`）。
 
 > Topic: `dsh-plugin` · License: MIT
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库并展示其插件信息。
 
 ## 核心特性
 
@@ -31,13 +37,15 @@
 - 已安装并启动 **Shizuku**，并为 DSH 的 Android Shell（`android_shell`）授予 shell 权限。
 - Node.js >= 18，DSH（在 `0.3.0-rc.2` 上测试通过）。
 - 可选：宿主 DSH 自带的 `sharp`（用于图片缩放，有则用、无则自动跳过）。
+- 不需要 root：Shizuku 提供的 shell 权限（`uid=2000`）即可，且 JS 与 Java 双层拒绝主屏（`displayId<=0`）操作，不会抢占前台屏幕。
+- 电量与兼容性：虚拟屏空闲 3 分钟后自动释放；部分 App 会屏蔽副屏或使用安全窗口（截图可能全黑，但无障碍控件树通常仍可用）；不同厂商 ROM 的后台限制有差异，请保持 Shizuku 运行。
 
 ## 安装
 
 通过 GitHub 安装（无需构建，dex 已预编译并随包附带）：
 
 ```sh
-dsh plugin add github:xhlq-x/dsh-yscreen
+dsh plugin --profile web add github:xhlq-x/dsh-yscreen
 ```
 
 本地目录安装（开发调试）：
