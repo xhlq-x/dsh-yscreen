@@ -1,5 +1,9 @@
 # dsh-yscreen
 
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![Version](https://img.shields.io/badge/version-v1.6.2-blue.svg) ![Android 12+](https://img.shields.io/badge/Android-12%2B-green.svg) ![Shizuku required](https://img.shields.io/badge/Shizuku-required-orange.svg)
+
+![dsh-yscreen banner](docs/dsh-yscreen-banner_1_sjxz.png)
+
 English | [简体中文](README.zh-CN.md)
 
 Android 12+ background virtual display plugin for **DeepSeek Harness (DSH)**. It lets an AI operate apps on a secondary virtual display — **without taking over the phone's main screen and without Android 14's display APIs**.
@@ -28,6 +32,8 @@ This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repos
 - **Shizuku** installed and running, with shell authorization granted to the DSH Android Shell channel (`android_shell`).
 - Node.js >= 18, DSH with `@deepseek-ai/dsh` (tested against DSH `0.3.0-rc.2`).
 - Optional: DSH native image library (`sharp`, resolved from host DSH if present) for image resizing.
+- No root required. Shizuku shell access (`uid=2000`) is enough, and the main screen is never taken over (`displayId<=0` is refused in both JS and Java layers).
+- Battery/compatibility: the virtual display auto-releases after 3 minutes idle. Some apps block secondary displays or use secure windows (screenshots may come back black; the accessibility tree usually still works). OEM ROM background limits vary — keep Shizuku running.
 
 ## Install
 
